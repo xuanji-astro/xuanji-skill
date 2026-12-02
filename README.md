@@ -157,6 +157,10 @@ Apache-2.0 不自动授权执天玄玑名称、Logo、官方身份。允许正�
 
 执天玄玑网站：https://xuanji-astro.com
 
+介绍文章：《钱与星：五千年来，人一直在算两本账》 https://x.com/athena7071/status/2128076969656885313
+
+英文版：Money and Stars: For Five Thousand Years, We Have Kept Two Ledgers https://x.com/athena7071/status/2128077295915028963
+
 想进内测、用上了想聊聊，或者发现问题，加创始人微信最快——扫码备注「GitHub」，拉你进内测群：
 
 <img src="docs/assets/qr-wechat.png" alt="执天玄玑创始人微信二维码" width="180">
