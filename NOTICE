@@ -7,6 +7,11 @@ brand report template and builder, licensed under Apache License 2.0.
 The API service, private engines, private interpretation libraries,
 and separately distributed AGPL charting service are not included.
 
+template/kline/lightweight-charts.js is TradingView Lightweight Charts(TM) 4.2.3,
+Copyright (c) 2025 TradingView, Inc., licensed under the Apache License 2.0
+(see template/kline/LICENSE-lightweight-charts.txt). Pages built with it keep
+the attribution link to https://www.tradingview.com/ in their footer.
+
 This NOTICE is informational and does not modify the LICENSE.
 Names, logos and official identity are not licensed by this NOTICE.
 assets/founder-wechat.png is the founder's personal contact QR code; it is

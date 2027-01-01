@@ -43,6 +43,19 @@ test('check_report: 认得常见写法；地名取全称和最细一级；只回
   assert.deepEqual(found('北京',{a:r,b:{date:'1993-01-02',time:null,city:'北京',gender:'female'}}),['place']);
 });
 
+test('check_report: 网页自带的程序和字不算泄露；用户那部分照查；时区、长串数字不误报；校准到秒、英文地名查得到',async()=>{
+  const {readFile}=await import('node:fs/promises');
+  const me=await readFile(new URL('../template/kline/me.js',import.meta.url),'utf8');
+  const r={date:'1991-03-12',time:'11:20',city:'CITY',gender:'male'},zh={...r,city:'北京'},en={...r,city:'New York, NY, USA'},sh={...r,city:'Shanghai'};
+  const own=me.includes('北京')?zh:en;
+  assert.deepEqual(found('<script>'+me+'</script>',own),[]);
+  assert.deepEqual(found('<p>'+(own===zh?'生在北京':'Born in New York')+'</p><script>'+me+'</script>',own),['place']);
+  assert.deepEqual(found('{"tz":"Asia/Shanghai"}',sh),[]);assert.deepEqual(found('born in Shanghai',sh),['place']);
+  assert.deepEqual(found('[4219910312,1.19910312,199103125]',r),[]);assert.deepEqual(found('id 19910312',r),['date']);
+  assert.deepEqual(found('11:20:07',{...r,time:'11:20:07'}),['time']);
+  assert.deepEqual(found('Born in New York.',en),['place']);
+});
+
 test('check_report CLI: 只打有／没有和类别，不打生辰内容；私有文件才读',{skip:process.platform==='win32'},async()=>{
   const d=await mkdtemp(join(tmpdir(),'xj-check-')),req=join(d,'request.json'),ok=join(d,'ok.html'),bad=join(d,'bad.html');
   await createPrivateJSON(req,{date:'1991-03-12',time:'11:20',city:'浙江省杭州市西湖区',gender:'male'});

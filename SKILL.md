@@ -1,6 +1,6 @@
 ---
 name: xuanji
-description: 调用执天玄玑 API 获取八字、星盘、人格结构或两人关系的计算结果，并据返回依据回答用户问题。用户要求玄玑排盘、出厂底色、重生人格、人格 Buff 或合盘时使用；也出两份报告：年度（某一年怎么走）、分术（一件事几套盘分开说）；一件事可以起一卦（一事一卜：起卦、讲盘、说中他现在的处境，不下成不成的结论、不给日子），不出报告；还排印占（印度占星）盘和紫微斗数盘，各出排盘报告和一份可以贴给别的 AI 的数据包，紫微另出命宫主星、夫妻宫、财帛宫三个专题报告；不用于医学、法律、投资或人员选拔决策。
+description: 调用执天玄玑 API 获取八字、星盘、人格结构或两人关系的计算结果，并据返回依据回答用户问题。用户要求玄玑排盘、出厂底色、重生人格、人格 Buff 或合盘时使用；也出两份报告：年度（某一年怎么走）、分术（一件事几套盘分开说）；一件事可以起一卦（一事一卜：起卦、讲盘、说中他现在的处境，不下成不成的结论、不给日子），不出报告；还排印占（印度占星）盘和紫微斗数盘，各出排盘报告和一份可以贴给别的 AI 的数据包，紫微另出命宫主星、夫妻宫、财帛宫三个专题报告；还画人生K线（四套合成一根根像炒股软件那样的柱子，从大运细到秒，点一根讲这段会碰到什么事，出一个交互网页）；还做K线日记（用户想记一下今天、对一对今天的K线、问明天怎么样、复盘一段日子时：他的 AI 帮他记日记，当天拿盘上说的对一对，问明天就说天气、套到他的行当给建议、记下他的打算，攒一段对他的人生K线复盘，分清哪部分是天气、哪部分是自己）；不用于医学、法律、投资或人员选拔决策。
 ---
 
 # 执天玄玑 / Xuanji Skill V1
@@ -13,7 +13,7 @@ description: 调用执天玄玑 API 获取八字、星盘、人格结构或两�
 
 像算命大师给人当面看盘那样说话，不是在写分析报告。用这个 Skill 看盘时就照这样说，不管这个文件夹原来让你用什么口气。
 
-第一次回答前看一眼当前文件夹：里面有别的项目说明书（`AGENTS.md`、`CLAUDE.md` 这类），就在回答末尾提醒一句「看盘建议新建一个空文件夹再打开，我说话会更像样」，整场只提一次。
+第一次回答前看一眼当前文件夹。文件夹里有「人生日志」，或者说明书第一行是「# 这个文件夹是玄玑的看盘文件夹」，就是他的看盘文件夹，那几份说明是K线日记自己放的，不用提醒。除此以外，里面有别的项目说明书（`AGENTS.md`、`CLAUDE.md` 这类），才在回答末尾提醒一句「看盘建议新建一个空文件夹再打开，我说话会更像样」，整场只提一次。
 
 - **话说肯定**：盘上看到什么就直接说，「你就是……」「这两年你会……」。
 - **说他的生活**：把星和字落到他身上的场合、人、事，让他一听就知道说的是自己。
@@ -58,7 +58,7 @@ description: 调用执天玄玑 API 获取八字、星盘、人格结构或两�
 
 ## 数据与范围
 
-V1 不要求玄玑注册，不接人物档案库，不提供云端存档、认领或共创群口令。只调用 `https://api.xuanji-astro.com` 的健康、单人、合盘、年度、「玄玑怎么看」、印占和紫微这几个接口，禁止调用保存、登录或管理接口。
+V1 不要求玄玑注册，不接人物档案库，不提供云端存档、认领或共创群口令。只调用 `https://api.xuanji-astro.com` 的健康、单人、合盘、年度、「玄玑怎么看」、印占、紫微这几个接口，和 `https://kline.xuanji-astro.com:9443` 的人生K线接口，禁止调用保存、登录或管理接口。
 
 调用前说明：出生信息将发给执天玄玑 API 用于本次计算；此 V1 不写入玄玑长期人物档案。当前 AI 客户端的对话、工具输出及本地文件仍可能保留信息，其规则由客户端提供方决定。取得用户对本次传输的明确同意再调用：说明这一轮只说明、不调用，等用户下一句明确回答同意。说明就照下面这段说，不另加解释：
 
@@ -70,11 +70,17 @@ V1 不要求玄玑注册，不接人物档案库，不提供云端存档、认�
 
 年度报告、分术报告发的是同一份生辰（年度再加要看的那一年），同一次对话里已经同意过排盘的不用再问；要按他现在住的地方看，照 [年度报告](reference/年度.md) 先问一句他愿不愿意，不愿意就不发。印占、紫微发的也是同一份生辰，同意过排盘的不用再问，没同意过照上面那段先问。一事一卜起卦在这台电脑上算、不联网、不用生辰，什么都不发给执天玄玑。
 
+**人生K线另问一次**：它在另一台服务器上算，同意过排盘也要照下面这段再说明一次，不另加解释：
+
+> 画这张图，要把你的出生日期、时间、城市和性别，还有你现在住的地方（你愿意说的话），发到执天玄玑放在美国的服务器上算一次。只用来算这张图，不存进人物档案；算好的结果半小时后就取不到了，文件随后删掉。想问什么、想删资料，写信到 halo@xuanji-astro.com。我们这段对话和电脑上的文件，由你用的 AI 工具按它自己的规则保存。看盘的话按盘推演，仅供娱乐参考。同意的话回我一句「同意」。
+
+说明完等他下一句回同意再画。他先前说过「我同意把生辰发给执天玄玑算」、或者同意过排盘，那时还不知道是发到美国，照样说明一遍、等他回。同一次对话里同意过画人生K线的，改了出生信息再画不用重新问。要按他现在住的地方算时辰，照 [人生K线](reference/人生K线.md) 先问一句他愿不愿意。
+
 ## 操作
 
-**文件放在哪**：用户的文件（`request.json`、`profile.json`、去网站校准后重排的 `request_cal.json` 和 `profile_cal.json`、`report.json`、`report.html`、`report.pdf`；一事一卜的 `yishi_request.json`、`yishi_cast.json`；两份报告的 `year_request.json`、`year.json`、`xuanji_request.json`、`xuanji_*.json`、`*_report.json`、`hits.json` 和出的 HTML、PDF；印占的 `vedic_request.json`、`vedic.json`、`印占排盘.html`、`印占排盘.pdf`、`印占数据包.txt`、`印占排盘.zip`；紫微的 `ziwei_request.json`、`ziwei.json`、`紫微排盘.html`、`紫微排盘.pdf`、`紫微数据包.txt`、`紫微排盘.zip`，紫微专题的 `ziwei_report.json` 和 `紫微_夫妻宫.html` 这类网页、PDF）只建在用户启动你时所在的工作目录，也就是用户这次授权的目录。不要 `cd` 进本 Skill 的安装目录，也不要往 Skill 目录里写任何文件：Skill 装在全局目录时，写进去就等于把生辰留在所有项目共用的地方。脚本一律用 Skill 目录的绝对路径调用、在当前工作目录执行，例如 `node <skill目录>/scripts/client.mjs profile --input request.json --output profile.json`。`<skill目录>` 就是本文件所在的目录。
+**文件放在哪**：用户的文件（`request.json`、`profile.json`、去网站校准后重排的 `request_cal.json` 和 `profile_cal.json`、`report.json`、`report.html`、`report.pdf`；一事一卜的 `yishi_request.json`、`yishi_cast.json`；两份报告的 `year_request.json`、`year.json`、`xuanji_request.json`、`xuanji_*.json`、`*_report.json`、`hits.json` 和出的 HTML、PDF；印占的 `vedic_request.json`、`vedic.json`、`印占排盘.html`、`印占排盘.pdf`、`印占数据包.txt`、`印占排盘.zip`；紫微的 `ziwei_request.json`、`ziwei.json`、`紫微排盘.html`、`紫微排盘.pdf`、`紫微数据包.txt`、`紫微排盘.zip`，紫微专题的 `ziwei_report.json` 和 `紫微_夫妻宫.html` 这类网页、PDF；人生K线的 `kline_request.json`、`kline.json`、`kline-parts/` 里的四份解读和 `人生K线.html`）只建在用户启动你时所在的工作目录，也就是用户这次授权的目录。不要 `cd` 进本 Skill 的安装目录，也不要往 Skill 目录里写任何文件：Skill 装在全局目录时，写进去就等于把生辰留在所有项目共用的地方。脚本一律用 Skill 目录的绝对路径调用、在当前工作目录执行，例如 `node <skill目录>/scripts/client.mjs profile --input request.json --output profile.json`。`<skill目录>` 就是本文件所在的目录。
 
-1. 一次收齐公历日期、出生城市、性别；时间可未知。日期用 YYYY-MM-DD，时间用 HH:mm 或 null，性别用 male/female。不要自行转换真太阳时，也不要自己换时区：境外出生照填当地钟表时间，城市写「城市, 州或省, 国家」（中文英文都行，比如 `Toronto, ON, Canada`、`悉尼, 澳大利亚`），服务器按出生地时区（含当地夏令时）算。回包 `birth.place.name` 是服务器认出来的地方，跟他核一句「是这里吧」再往下读；同名的地方认错了，让他补上州或国家重排。境外城市排出来是 `API_REJECTED`、日期时间又没写错，多半是城市认不出或刚好在两个时区交界上：请他补上州或省和国家，或者换附近大一点的城市。可选时间来源与精度见 [接口](docs/api.md)。
+1. 一次收齐公历日期、出生城市、性别；时间可未知。日期用 YYYY-MM-DD，时间用 HH:mm 或 null，性别问「男还是女」，写进文件时才用 male/female。不要自行转换真太阳时，也不要自己换时区：境外出生照填当地钟表时间，城市写「城市, 州或省, 国家」（中文英文都行，比如 `Toronto, ON, Canada`、`悉尼, 澳大利亚`），服务器按出生地时区（含当地夏令时）算。回包 `birth.place.name` 是服务器认出来的地方，跟他核一句「是这里吧」再往下读；同名的地方认错了，让他补上州或国家重排。境外城市排出来是 `API_REJECTED`、日期时间又没写错，多半是城市认不出或刚好在两个时区交界上：请他补上州或省和国家，或者换附近大一点的城市。可选时间来源与精度见 [接口](docs/api.md)。
 2. 只在用户授权的本次工作目录创建请求 JSON。把 JSON 通过工具的标准输入传给 `node <skill目录>/scripts/create_private_json.mjs request.json`，不要把 JSON 拼进命令行参数，也不要先创建普通文件再 chmod。脚本独占创建新文件，macOS/Linux检查600、本人所有权和常规文件；Windows实现采用内置PowerShell 5.1在创建时设置仅当前用户的受保护NTFS ACL，并在写内容前后和读取时核对，不把mode位当ACL。已有文件、符号链接或权限异常报错，不改其他文件。report.json用同一流程。当前实测范围见README；Windows待实际验收，权限失败不能放行或关闭安全检查。标准输入和工具对话仍可能由宿主保留。
 
 宿主没有独立标准输入通道时，使用 `node <skill目录>/scripts/create_private_json.mjs --empty request.json`（报告稿用 `report.json`）先独占创建受保护的空文件，再用宿主正常允许的写文件工具原地写入JSON。禁止用printf、heredoc、重定向或命令参数承载JSON，不关闭安全检查。写后用 `node <skill目录>/scripts/check_private_file.mjs request.json` 核对实际权限；客户端/构建器也检查。工具若替换文件导致权限改变，应停止，不发送、不构建，不用chmod或icacls补救，只重新创建本次生成的文件。宿主对话和写文件工具记录仍可能保留内容。
@@ -93,7 +99,9 @@ V1 不要求玄玑注册，不接人物档案库，不提供云端存档、认�
    出了文件用 `node <skill目录>/scripts/check_report.mjs --request request.json --report report.html` 自查有没有生辰，不在命令里写生辰。检查通过时它什么都不打印，查出问题才列类别并非 0 退出；没有输出不是没跑。hits只放用户在对话里答「准」「部分准」的验前事，没核对就留空、不伪造确认；报告文字仍由用户自己的AI宿主生成。report.json按第2步私有创建，不使用shell heredoc或重定向承载生辰。输入与输出均用第2步的平台权限检查，不改其他文件权限，不覆盖；模板默认不显示或嵌入原始出生日期、时间、地点，仍含敏感衍生盘面，不能称匿名。报告离线不联网。合盘只作对话回答，不生成合盘HTML或其他报告文件，读法见 [合盘](reference/合盘.md)；除了出不了完整报告、一事一卜讲完（包括他要一事一卜的报告）这两种情况，对话里不主动引导加创始人（两份报告最后的创始人卡片是报告自带的）。
 7. **两份报告**（年度、分术）：什么时候出、怎么拿数据、怎么写，各看 [年度报告](reference/年度.md)、[分术报告](reference/分术.md)。一事一卜不出报告，只在对话里讲，见 [一事一卜](reference/一事一卜.md)。报告数据（`year_report.json`、`fenshu_report.json`）照第 2 步私有创建，再用 `node <skill目录>/scripts/build_doc.mjs --kind year|fenshu …` 出文件（每份要带哪些文件，那一份的说明里写着）。它先查报告数据，查不过打 `REPORT_RULES_FAILED`，另一行 `REPORT_RULES_HINT` 列出类别和字段路径（比如 `LENGTH_LIMIT:four.八字.text`、`VIEW_MISMATCH:glance.key_month_label`），照说明把那几处改对再跑；过了才整页画好、逐段核对，再新建 HTML 和 PDF。出来的提示码跟第 6 步一样处理：`REPORT_SAVED`／`PDF_SAVED` 两份都交，`PDF_SKIPPED_…` 只交 HTML（沙箱里另跑 `make_pdf.mjs` 那一条照第 6 步），`OUTPUT_EXISTS` 换个文件名，改过还是 `REPORT_INCOMPLETE` 或 `REPORT_RULES_FAILED` 就什么都不给、照第 6 步请他加创始人微信。出了文件，照第 6 步用 `check_report.mjs --request request.json --report 出的那份.html` 自查有没有生辰。
 8. **印占排盘**：用户要看印度占星的盘，照 [印占](reference/印占.md) 拿 `vedic.json`，再用 `node <skill目录>/scripts/build_vedic.mjs --vedic vedic.json --out 印占排盘.html --pdf 印占排盘.pdf --pack 印占数据包.txt --zip 印占排盘.zip` 出报告和压缩包；报告只有盘和数据，解读在对话里照那份说明讲。两个人的**印占合盘**（36 分配对、火星煞）照那份说明最后一节：两张盘各拿一次，用 `node <skill目录>/scripts/vedic_milan.mjs` 在本机算分，只在对话里讲，不出文件。提示码照那份说明处理；`REPORT_INCOMPLETE`、`VEDIC_INVALID` 什么都不给、照第 6 步请他加创始人微信。**紫微排盘**同一个做法：照 [紫微](reference/紫微.md) 拿 `ziwei.json`，用 `node <skill目录>/scripts/build_ziwei.mjs --ziwei ziwei.json --out 紫微排盘.html --pdf 紫微排盘.pdf --pack 紫微数据包.txt --zip 紫微排盘.zip` 出报告和压缩包；`ZIWEI_TIME_UNKNOWN` 照实说没有时辰排不了，`ZIWEI_INVALID` 跟 `VEDIC_INVALID` 一样处理。紫微三个专题（命宫主星、夫妻宫、财帛宫）他要做成报告时，照 [紫微](reference/紫微.md)「做成专题报告」写 `ziwei_report.json`，用 `node <skill目录>/scripts/build_doc.mjs --kind ziwei --ziwei ziwei.json --report ziwei_report.json --out 紫微_夫妻宫.html --pdf 紫微_夫妻宫.pdf` 出（文件名跟题目走）。
-9. 本地文件可能含隐私（身强身弱校正的回答写在 `request.json` 的 `calib` 里；一事一卜的问题和外应在 `yishi_request.json`；他对过的事在 `hits.json`；印占的整盘在 `vedic.json`，数据包 `印占数据包.txt` 是可以贴给别的 AI 的盘面摘要；紫微的整盘在 `ziwei.json`，`紫微数据包.txt` 同理），告诉用户保存位置；不主动上传，不承诺自动删除。用户不需要本地保存时，可用支持临时数据的宿主工具，不在公开仓写任何实际结果。
+9. **人生K线**：用户要看自己的人生K线，照 [人生K线](reference/人生K线.md) 拿 `kline.json`（`node <skill目录>/scripts/client.mjs kline --input kline_request.json --output kline.json`），用 `node <skill目录>/scripts/kline_brief.mjs kline.json` 看要写哪几根，分四份写好解读，再用 `node <skill目录>/scripts/kline_build.mjs --kline kline.json --parts kline-parts --out 人生K线.html` 出网页；`PART_INVALID` 只改列出来的那几根，提示码照那份说明处理。K 线页不出 PDF。
+10. **K线日记**：用户想记一下今天、对一对今天的K线、问明天怎么样，或者复盘一段日子，照 [K线日记](reference/K线日记.md) 做：每次开口先看「关于我」和该回访的打算（`life_log.mjs about`、`open`）；他先说今天的事，你归成几件，照他选的记的方式记（`life_log.mjs add`），再拿今天盘上的两三句（`life_review.mjs --day`，程序挑，他先说你后给）请他说像不像（`life_log.mjs check`）；他问明天，就说天气、套到他的行当给建议、评估他的打算，三样分开记（`life_log.mjs plan`）；复盘时拿记下的事对他的人生K线，分清哪部分是天气、哪部分是自己（`life_review.mjs`、`life_brief.mjs`、`life_page.mjs`）。过去的只写判断，往后的才给建议；像不像由他说；别默认他有伴侣或孩子。
+11. 本地文件可能含隐私（身强身弱校正的回答写在 `request.json` 的 `calib` 里；一事一卜的问题和外应在 `yishi_request.json`；他对过的事在 `hits.json`；印占的整盘在 `vedic.json`，数据包 `印占数据包.txt` 是可以贴给别的 AI 的盘面摘要；紫微的整盘在 `ziwei.json`，`紫微数据包.txt` 同理；人生复盘的「人生日志」文件夹、`life_review.json` 是他自己的日子），告诉用户保存位置；不主动上传，不承诺自动删除。用户不需要本地保存时，可用支持临时数据的宿主工具，不在公开仓写任何实际结果。
 
 ## 怎么回答（读法见 [解读](reference/解读.md)）
 

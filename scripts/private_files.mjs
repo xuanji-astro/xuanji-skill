@@ -45,7 +45,7 @@ export async function readPrivateJSON(path,maxBytes=8192){
 export async function readPrivateText(path,maxBytes=8192){
   let f;
   try{
-    if(!Number.isInteger(maxBytes)||maxBytes<1||maxBytes>MAX)throw Error();
+    if(!Number.isInteger(maxBytes)||maxBytes<1||maxBytes>MAX_BYTES)throw Error();   // 读的上限跟写二进制一样 32MB（人生K线的数据十几 MB），每处调用自己再给更小的上限
     if(process.platform==='win32'){const st=await lstat(path);if(!st.isFile()||st.isSymbolicLink()||st.nlink!==1)throw Error();return await windows('read',path,'',maxBytes);}
     if(!posix())throw Error();
     const s=await lstat(path);if(s.isSymbolicLink())throw Error();owned(s);
